@@ -27,7 +27,7 @@ INSERT INTO "delinkedCalculation" (
 SELECT 
     P."calculation_id" AS "calculationId",
     P."application_id" AS "applicationId",
-    P."sbi",
+    CAST(P."sbi" AS INTEGER),
     CAST(P."frn" AS VARCHAR),
     CAST(P."paymentBand1" AS VARCHAR),
     CAST(P."paymentBand2" AS VARCHAR),
