@@ -22,7 +22,7 @@ console.error = jest.fn()
 beforeEach(() => jest.clearAllMocks())
 
 const resetFlags = () => {
-  etlConfig.delinkedEnabled = false
+  etlConfig.processDelinkedETLData = false
 }
 
 describe('stageDWHExtracts', () => {
@@ -78,7 +78,7 @@ describe('stageDWHExtracts', () => {
 
   test('includes delinked stages when flag enabled', async () => {
     resetFlags()
-    etlConfig.delinkedEnabled = true
+    etlConfig.processDelinkedETLData = true
 
     storage.getFileList.mockResolvedValue([
       etlConfig.applicationDetailDelinked.folder + '/file3',

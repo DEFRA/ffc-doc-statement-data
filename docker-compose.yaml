@@ -8,6 +8,10 @@ services:
     depends_on:
       - ffc-doc-statement-data-postgres
       - ffc-doc-statement-data-azurite
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     environment:
       APPINSIGHTS_CLOUDROLE: ffc-doc-statement-data-local
       APPLICATIONINSIGHTS_CONNECTION_STRING: ${APPLICATIONINSIGHTS_CONNECTION_STRING}
@@ -33,14 +37,11 @@ services:
       DEMOGRAPHICS_ACTIVE: ${DEMOGRAPHICS_ACTIVE:-true}
       ETL_PROCESS_TOPIC_ERROR_ADDRESS: ${ETL_PROCESS_TOPIC_ERROR_ADDRESS:-ffc-doc-alerting}${MESSAGE_QUEUE_SUFFIX}
       EXCLUDE_CALCULATION_DATA: "true"
-      SFI23_ENABLED: ${SFI23_ENABLED:-true}
-      DELINKED_ENABLED: ${DELINKED_ENABLED:-true}
+      PROCESS_DELINKED_ETL_DATA: ${PROCESS_DELINKED_ETL_DATA:-true}
       FAKE_DATA: ${FAKE_DATA:-true}
       SUBSET_PROCESS_DELINKED: ${SUBSET_PROCESS_DELINKED:-false}
-      SUBSET_PROCESS_SFI23: ${SUBSET_PROCESS_SFI23:-false}
       PUBLISHING_ENABLED: ${PUBLISHING_ENABLED:-true}
       PROCESS_DELINKED_SUBSET_AMOUNT: ${PROCESS_DELINKED_SUBSET_AMOUNT:-10}
-      PROCESS_SFI23_SUBSET_AMOUNT: ${PROCESS_SFI23_SUBSET_AMOUNT:-10}
       LOG_INTERVAL_MS: ${LOG_INTERVAL_MS:-600000}
       POLLING_INTERVAL: ${POLLING_INTERVAL:-3600000}
       DAY_0_DATE_TIME: ${DAY_0_DATE_TIME:-2099-12-31T00:00:00Z}
@@ -56,9 +57,12 @@ services:
       POSTGRES_DB: ffc_doc_statement_data
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_USERNAME: ${POSTGRES_USERNAME}
-
+    security_opt:
+      - no-new-privileges:true
   ffc-doc-statement-data-azurite:
     image: mcr.microsoft.com/azure-storage/azurite:3.35.0
     command: "azurite-blob --skipApiVersionCheck --blobHost 0.0.0.0"
+    security_opt:
+      - no-new-privileges:true
     labels:
       com.docker.compose.pay.role: ffc-doc-statement-data-azurite

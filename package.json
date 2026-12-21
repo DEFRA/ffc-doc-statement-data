@@ -10,10 +10,9 @@
     "test:watch": "jest --coverage=false --onlyChanged --watch --runInBand",
     "test:lint": "eslint",
     "test:lint:fix": "eslint --fix",
-    "test:debug": "node --inspect-brk=0.0.0.0 ./node_modules/jest/bin/jest.js --coverage=false --onlyChanged --watch --runInBand --no-cache",
     "test:sonar": "./scripts/sonar",
-    "start:watch": "nodemon --inspect=0.0.0.0 --ext js --legacy-watch app/index.js",
-    "start:debug": "nodemon --inspect-brk=0.0.0.0 --ext js --legacy-watch app/index.js",
+    "start:watch": "npm-run-all --parallel build:watch start:server:watch",
+    "start:server:watch": "node --watch-path=app --watch-path=package.json --watch-preserve-output app/index.js",
     "stage": "node ./etl/stage_extracts.js",
     "prepare": "node --eval \"process.env.CI || process.env.TF_BUILD ? process.exit(0) : require('child_process').execSync('husky', {stdio:'inherit'})\""
   },
@@ -34,28 +33,27 @@
     "@azure/monitor-opentelemetry": "1.20.0",
     "@azure/service-bus": "7.9.5",
     "@azure/storage-blob": "12.31.0",
-    "ffc-alerting-utils": "2.0.1",
-    "ffc-database": "2.0.2",
-    "ffc-pay-etl-framework": "2.0.5",
-    "ffc-pay-event-publisher": "2.0.2",
+    "ffc-alerting-utils": "2.0.2",
+    "ffc-database": "2.0.3",
+    "ffc-pay-etl-framework": "2.0.6",
+    "ffc-pay-event-publisher": "2.0.3",
     "joi": "18.3.1",
     "log-timestamp": "0.3.0",
     "moment": "2.31.0",
     "node-stream-zip": "1.15.0",
     "ora": "5.4.1",
-    "unzipper": "0.12.3"
+    "unzipper": "0.12.5"
   },
   "devDependencies": {
-    "eslint": "10.14.0",
+    "eslint": "10.17.0",
     "husky": "9.1.7",
     "jest": "30.5.2",
     "jest-junit": "17.0.0",
-    "neostandard": "0.14.1",
-    "nodemon": "3.1.14"
+    "neostandard": "0.14.2"
   },
-  "nodemonConfig": {
-    "ignore": [
-      "**/test-output/**"
-    ]
+  "overrides": {
+    "@azure/monitor-opentelemetry": {
+      "@opentelemetry/instrumentation-http": "0.222.0"
+    }
   }
 }

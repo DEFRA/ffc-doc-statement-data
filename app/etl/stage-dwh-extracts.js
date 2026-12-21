@@ -12,7 +12,7 @@ let startDate
 
 const stageFunctions = []
 
-if (etlConfig.delinkedEnabled) {
+if (etlConfig.processDelinkedETLData) {
   stageFunctions.push(
     { fn: stageApplicationDetails, label: etlConfig.applicationDetailDelinked.folder },
     { fn: stageAppsTypes, label: etlConfig.appsTypesDelinked.folder },

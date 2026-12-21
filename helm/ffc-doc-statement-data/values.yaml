@@ -43,13 +43,10 @@ container:
   demographicsActive: true
   etlProcessTopicErrorAddress: ffc-doc-alerting
   excludeCalculationData: true
-  sfi23Enabled: true
-  delinkedEnabled: true
+  processDelinkedETLData: true
   fakeData: true
   subsetProcessDelinked: false
-  subsetProcessSfi23: false
   processDelinkedSubsetAmount: 10
-  processSfi23SubsetAmount: 10
   publishingEnabled: true
   logIntervalMs: 60000
   pollingInterval: 3600000
