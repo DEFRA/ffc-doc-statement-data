@@ -36,7 +36,7 @@ jest.mock('@azure/storage-blob', () => {
               pollUntilDone: jest.fn().mockResolvedValue({ copyStatus: 'success' })
             })
           }),
-          listBlobsFlat: jest.fn().mockImplementation(async function* () {
+          listBlobsFlat: jest.fn().mockImplementation(async function * () {
             yield { name: 'applicationDetailDelinked/export.csv' }
             yield { name: 'appsPaymentNotificationDelinked/export.csv' }
           })
@@ -77,7 +77,7 @@ jest.mock('../app/config/dwh', () => ({
 describe('storage module', () => {
   beforeEach(() => {
     jest.clearAllMocks()
-    mockFiles = async function* () {
+    mockFiles = async function * () {
       yield { name: 'applicationDetailDelinked/export.csv' }
       yield { name: 'appsPaymentNotificationDelinked/export.csv' }
       yield { name: 'DWH_Extract_20251010_120000.zip' }
