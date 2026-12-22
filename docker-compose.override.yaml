@@ -7,6 +7,8 @@ services:
       target: development
     image: ffc-doc-statement-data-development
     container_name: ffc-doc-statement-data-development
+    ports:
+      - "127.0.0.1:3021:3021"
     volumes:
       - ./app:/home/node/app
       - ./package.json:/home/node/package.json:ro
@@ -19,11 +21,11 @@ services:
     volumes:
       - azurite_data:/data
     ports:
-      - "10068:10000"
+      - "127.0.0.1:10068:10000"
 
   ffc-doc-statement-data-postgres:
     ports:
-      - "5482:5432"
+      - "127.0.0.1:5482:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
