@@ -8,7 +8,7 @@ let foldersInitialised
 
 const folderList = []
 
-if (config.delinkedEnabled) {
+if (config.processDelinkedETLData) {
   console.log('Include Delinked folders')
   folderList.push(
     config.applicationDetailDelinked.folder,

@@ -8,10 +8,10 @@ services:
     image: ffc-doc-statement-data-development
     container_name: ffc-doc-statement-data-development
     ports:
-      - "9282:9229"
+      - "127.0.0.1:3021:3021"
     volumes:
       - ./app:/home/node/app
-      - ./package.json:/home/node/package.json
+      - ./package.json:/home/node/package.json:ro
     environment:
       AZURE_STORAGE_CONNECTION_STRING: DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://ffc-doc-statement-data-azurite:10000/devstoreaccount1;
     depends_on:
@@ -21,11 +21,11 @@ services:
     volumes:
       - azurite_data:/data
     ports:
-      - "10068:10000"
+      - "127.0.0.1:10068:10000"
 
   ffc-doc-statement-data-postgres:
     ports:
-      - "5482:5432"
+      - "127.0.0.1:5482:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
 

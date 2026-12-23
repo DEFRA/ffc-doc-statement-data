@@ -1,3 +1,0 @@
-services:
-  ffc-doc-statement-data:
-    command: npm run start:debug

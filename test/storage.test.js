@@ -71,7 +71,7 @@ jest.mock('../app/config/dwh', () => ({
   createContainers: true,
   etlExtractsFolder: 'etlExtractsFolder',
   quarantineFolder: 'quarantineFolder',
-  delinkedEnabled: true
+  processDelinkedETLData: true
 }))
 
 describe('storage module', () => {

@@ -81,7 +81,7 @@ const schema = Joi.object({
   useConnectionStr: Joi.boolean().default(false),
   createContainers: Joi.boolean().default(false),
   managedIdentityClientId: Joi.string().optional(),
-  delinkedEnabled: Joi.boolean().default(true),
+  processDelinkedETLData: Joi.boolean().default(true),
   fakeData: Joi.boolean().default(true)
 })
 
@@ -160,7 +160,7 @@ const config = {
   useConnectionStr: process.env.AZURE_STORAGE_USE_CONNECTION_STRING,
   createContainers: process.env.AZURE_STORAGE_CREATE_CONTAINERS,
   managedIdentityClientId: process.env.AZURE_CLIENT_ID,
-  delinkedEnabled: stringToBoolean(process.env.DELINKED_ENABLED),
+  processDelinkedETLData: stringToBoolean(process.env.PROCESS_DELINKED_ETL_DATA),
   fakeData: stringToBoolean(process.env.FAKE_DATA)
 }
 
